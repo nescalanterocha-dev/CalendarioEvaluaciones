@@ -62,7 +62,7 @@ python manage.py createsuperuser
 
 #   4.6. Iniciar servidor
 python manage.py runserver
-
+'''
 
 
 ## 5. Verificaciones y estado final

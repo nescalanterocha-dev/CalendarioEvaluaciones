@@ -24,8 +24,27 @@ modelo entidad–relación con cardinalidades y modelo relacional con claves y r
 
 
 ### Diagrama Entidad-Relacion
-<img width="1500" height="800" alt="imagen" src="https://github.com/user-attachments/assets/45834a95-518f-41a2-9d96-1232eb660ad2" />
+<img src="imagenes/modelo_entidad_relacion.png" alt="Diagrama entidad relación" width="700">
 
+### Modelo Relacional
+<img src="imagenes/modelo_relacional.png" alt="Diagrama entidad relación" width="700">
+
+#### Detalle de tablas, claves y reglas
+1. **Estudiante**
+  * **Clave primaria:** `id_estudiante`
+  * **Obligatorios y únicos:** `nombre_estudiante` (único y obligatorio), `correo_estudiante` (único y obligatorio), `constraseña_estudiante` (obligatorio)
+
+2. **Curso:**
+  * **Clave primaria:** `id_curso`
+  * **Obligatorios y únicos:** `nombre_curso` (único y obligatorio), `codigo_curso` (único y obligatorio), `año_curso` (obligatorio)
+
+2. **Evaluación:**
+  * **Clave primaria:** `id_evaluación`
+  * **Obligatorios y únicos:** `tipo_evaluación` (obligatorio), `num_evaluación` (obligatorio), `fecha_evaluación` (obligatorio)
+  * **Claves foráneas:** 
+    * `id_curso` apunta a `Curso(id_curso)` (obligatoria; si se elimina un curso, sus evaluaciones correspondientes se eliminan también)
+    * `id_estudiante` apunta a `Estudiante(id_estudiante)` (obligatoria; conecta cada evaluación con su debido autor)
+  * **Restricción adicional** `num_evaluación >= 1` y `tipo_evaluación` solo se podrá elegir de una lista de tipos de evaluaciones dada (`tipo_evaluación in {Prueba,Laboratorio,Taller}`)
 
 ## 3. Plan de trabajo
 tabla de módulos, responsables, funcionalidades, dependencias y criterios de término;

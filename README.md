@@ -42,28 +42,26 @@ e interfaces acordadas entre módulos.
 
 ### Pasos de Instalación
 ```bash
-#    4.1. Descargar una copia del repositorio (clonar)
-git clone [https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git)
+# 4.1. Descargar una copia del repositorio (clonar)
+git clone https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git
 cd CalendarioEvaluaciones
 
-#   4.2. Crear y activar el entorno virtual
+# 4.2. Crear y activar el entorno virtual
 python -m venv venv
 # Linux/macOS: source venv/bin/activate
 # Windows: venv\Scripts\activate
 
-#   4.3. Instalar requerimientos
+# 4.3. Instalar requerimientos
 pip install -r requirements.txt
 
-#   4.4. Migraciones
+# 4.4. Migraciones
 python manage.py migrate
 
-#   4.5. Creación de admin
+# 4.5. Creación de admin
 python manage.py createsuperuser
 
-#   4.6. Iniciar servidor
+# 4.6. Iniciar servidor
 python manage.py runserver
-'''
-
 
 ## 5. Verificaciones y estado final
 resultados de las pruebas de aceptación, evidencias o enlaces a ellas,

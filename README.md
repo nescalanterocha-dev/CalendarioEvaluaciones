@@ -51,8 +51,8 @@ python -m venv venv
 # Linux/macOS: source venv/bin/activate
 # Windows: venv\Scripts\activate
 
-# 4.3. Instalar requerimientos
-pip install -r requirements.txt
+# 4.3. Instalar django
+pip install django
 
 # 4.4. Migraciones
 python manage.py migrate

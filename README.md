@@ -62,7 +62,7 @@ python manage.py createsuperuser
 
 # 4.6. Iniciar servidor
 python manage.py runserver
-```bash
+```
 ## 5. Verificaciones y estado final
 resultados de las pruebas de aceptación, evidencias o enlaces a ellas,
 funcionalidades completadas y aspectos pendientes, si los hubiera.

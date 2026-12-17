@@ -1,3 +1,69 @@
+import calendar
+from datetime import date
 from django.shortcuts import render
+from .models import Curso, Evaluacion
 
-# Create your views here.
+
+def lista_evaluaciones(request):
+    hoy = date.today()
+
+    # 1. Leer mes, año y curso desde la URL (?anio=2026&mes=12&curso=1)
+    anio = int(request.GET.get("anio", hoy.year))
+    mes = int(request.GET.get("mes", hoy.month))
+    curso_id = request.GET.get("curso", "")
+
+    # 2. Calcular mes anterior y siguiente
+    if mes == 1:
+        mes_anterior, anio_anterior = 12, anio - 1
+    else:
+        mes_anterior, anio_anterior = mes - 1, anio
+
+    if mes == 12:
+        mes_siguiente, anio_siguiente = 1, anio + 1
+    else:
+        mes_siguiente, anio_siguiente = mes + 1, anio
+
+    # 3. Traer solo las evaluaciones de ese mes y año
+    evaluaciones = Evaluacion.objects.filter(
+        fecha__year=anio,
+        fecha__month=mes,
+    )
+
+    # Si el usuario eligió un curso, filtramos también por ese curso
+    if curso_id:
+        evaluaciones = evaluaciones.filter(id_curso_id=curso_id)
+
+    # 4. Agrupar por día
+    por_dia = {}
+    for ev in evaluaciones:
+        dia = ev.fecha.day
+        if dia not in por_dia:
+            por_dia[dia] = []
+        por_dia[dia].append(ev)
+
+    # 5. Generar las semanas del mes
+    cal = calendar.Calendar(firstweekday=0)
+    semanas = []
+    for semana in cal.monthdayscalendar(anio, mes):
+        fila = []
+        for dia in semana:
+            fila.append({
+                "dia": dia,
+                "evaluaciones": por_dia.get(dia, []),
+            })
+        semanas.append(fila)
+
+    # 6. Traer todos los cursos para el menú desplegable
+    cursos = Curso.objects.all().order_by("codigo_curso")
+
+    return render(request, "calendario/evaluaciones_lista.html", {
+        "anio": anio,
+        "mes": mes,
+        "semanas": semanas,
+        "anio_anterior": anio_anterior,
+        "mes_anterior": mes_anterior,
+        "anio_siguiente": anio_siguiente,
+        "mes_siguiente": mes_siguiente,
+        "cursos": cursos,
+        "curso_id": curso_id,
+    })

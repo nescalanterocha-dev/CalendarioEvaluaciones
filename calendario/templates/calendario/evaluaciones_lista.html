@@ -1,4 +1,59 @@
 {% extends "calendario/base.html" %}
-{% block contenido %}
 
+{% block contenido %}
+  <h1>Calendario: {{ mes }} / {{ anio }}</h1>
+
+  <form method="get">
+    <input type="hidden" name="anio" value="{{ anio }}">
+    <input type="hidden" name="mes" value="{{ mes }}">
+
+    <label for="curso">Filtrar por curso:</label>
+    <select name="curso" id="curso">
+      <option value="">Todos los cursos</option>
+      {% for curso in cursos %}
+        <option value="{{ curso.id_curso }}" {% if curso_id == curso.id_curso|stringformat:"s" %}selected{% endif %}>
+          {{ curso.codigo_curso }} - {{ curso.nombre_curso }}
+        </option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Filtrar</button>
+  </form>
+
+  <p>
+    <a href="?anio={{ anio_anterior }}&mes={{ mes_anterior }}{% if curso_id %}&curso={{ curso_id }}{% endif %}">Mes anterior</a>
+    |
+    <a href="?anio={{ anio_siguiente }}&mes={{ mes_siguiente }}{% if curso_id %}&curso={{ curso_id }}{% endif %}">Mes siguiente</a>
+  </p>
+
+  <table border="1">
+    <tr>
+      <th>Lun</th>
+      <th>Mar</th>
+      <th>Mié</th>
+      <th>Jue</th>
+      <th>Vie</th>
+      <th>Sáb</th>
+      <th>Dom</th>
+    </tr>
+
+    {% for semana in semanas %}
+      <tr>
+        {% for celda in semana %}
+          <td>
+            {% if celda.dia != 0 %}
+              <p><strong>{{ celda.dia }}</strong></p>
+
+              {% for ev in celda.evaluaciones %}
+                <p>
+                  {{ ev.id_curso.codigo_curso }} - {{ ev.nombre_evaluacion }}
+                  ({{ ev.get_tipo_evaluacion_display }} {{ ev.num_evaluacion }})
+                </p>
+              {% endfor %}
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </table>
 {% endblock %}

@@ -17,7 +17,7 @@ nombre del proyecto, integrantes, usuarios de GitHub, descripción de la soluci�
   Calendario academico es una página web, con cuentas individuales, que muestra de forma de agenda aquellas cuentas registradas en la página, las evaluciones dentro del año en la carrera de IMA, donde los estudiantes de ésta podrán subir las fechas de evaluaciones con o sin descripcion de la misma, las cuales todos podrán revisar y solo el autor podrá editar o borrar.
 
 ### Supuestos adoptados
-test
+  * Los tipos de evaluaciones son solo "Prueba", "Taller", "Tarea", "Presentación", "Control", "Práctica".
 
 ## 2. Diseño de datos
 modelo entidad–relación con cardinalidades y modelo relacional con claves y restricciones.
@@ -38,7 +38,7 @@ modelo entidad–relación con cardinalidades y modelo relacional con claves y r
   * **Clave primaria:** `id_curso`
   * **Obligatorios y únicos:** `nombre_curso` (único y obligatorio), `codigo_curso` (único y obligatorio), `año_curso` (obligatorio)
 
-2. **Evaluación:**
+3. **Evaluación:**
   * **Clave primaria:** `id_evaluación`
   * **Obligatorios y únicos:** `tipo_evaluación` (obligatorio), `num_evaluación` (obligatorio), `fecha_evaluación` (obligatorio)
   * **Claves foráneas:** 
@@ -46,12 +46,16 @@ modelo entidad–relación con cardinalidades y modelo relacional con claves y r
     * `id_estudiante` apunta a `Estudiante(id_estudiante)` (obligatoria; conecta cada evaluación con su debido autor)
   * **Restricción adicional** `num_evaluación >= 1` y `tipo_evaluación` solo se podrá elegir de una lista de tipos de evaluaciones dada (`tipo_evaluación in {Prueba,Laboratorio,Taller}`)
 
+
 ## 3. Plan de trabajo
 tabla de módulos, responsables, funcionalidades, dependencias y criterios de término;
 e interfaces acordadas entre módulos.
 
-| Módulo | Responsable | Funcionalidad y requisitos | Dependencias | Criterio de término |
-| :--- | :--- | :--- | :--- | :--- |
+| Módulo | Responsables | Funcionalidad y requisitos | Dependencias | Criterio de término |
+| --- | --- | --- | --- | --- |
+| Acceso de Estudiantes | Cristóbal Contreras - Moisés Bravo | Permitir el inicio y cierre de sesión mediante cuentas individuales | Sin dependencias | ??? |
+| ??? | Benjamín Herrera - Sergio García | Mostrar las evaluaciones publicadas por todos los estudiantes, con su fecha, curso, tipo y número. | Sin dependencias  | ??? |
+| Publicación | Nelson Escalante - Camilo Stuardo | Permitir que un estudiante autenticado registre una evaluación. Son obligatorios el curso, la fecha, el tipo y un número entero positivo. Cada evaluación se asocia a un solo curso. | Acceso de Estudiantes | ??? |
 
 ## 4. Instalación y ejecución
 
@@ -86,19 +90,15 @@ python manage.py runserver
 resultados de las pruebas de aceptación, evidencias o enlaces a ellas,
 funcionalidades completadas y aspectos pendientes, si los hubiera.
 
-## 6. Aportes individuales
+## 6. Aportes por pareja
 una subsección por estudiante con sus módulos, enlaces a ramas y commits o
 pull requests, evidencia de integración en main, verificaciones y una decisión técnica justificada.
 
-### Nelson Escalante (@nescalanterocha-dev)
+### Nelson Escalante (@nescalanterocha-dev) y Camilo Stuardo (@camilo191)
 test
-### Cristóbal Contreras (@cristobalrcbravo18-star)
+### Cristóbal Contreras (@cristobalrcbravo18-star) y Moisés Bravo (@Kabrochico)
 test
-### Benjamín Herrera (@Benja-math)
+### Benjamín Herrera (@Benja-math) y Sergio García (@sergiorexg)
 test
-### Sergio García (@sergiorexg)
 test
-### Camilo Stuardo (@camilo191)
-test
-### Moisés Bravo (@Kabrochico)
 test

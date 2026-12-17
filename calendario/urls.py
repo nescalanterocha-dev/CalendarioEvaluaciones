@@ -1,8 +1,11 @@
 from django.urls import path
 from . import views
+from .views import EvaluacionCreateView
 
-app_name = "calendario"
+app_name = 'calendario'
 
 urlpatterns = [
-    path("", views.lista_evaluaciones, name="lista"),
+    path('evaluacion/create/', EvaluacionCreateView.as_view(), name='evaluacion_create'),
+    path('evaluaciones/', views.lista_evaluaciones, name='lista'),
+    path('', views.inicio_prueba, name='calendario'),
 ]

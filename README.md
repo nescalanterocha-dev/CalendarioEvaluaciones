@@ -67,19 +67,15 @@ python manage.py runserver
 resultados de las pruebas de aceptación, evidencias o enlaces a ellas,
 funcionalidades completadas y aspectos pendientes, si los hubiera.
 
-## 6. Aportes individuales
+## 6. Aportes por pareja
 una subsección por estudiante con sus módulos, enlaces a ramas y commits o
 pull requests, evidencia de integración en main, verificaciones y una decisión técnica justificada.
 
-### Nelson Escalante (@nescalanterocha-dev)
+### Nelson Escalante (@nescalanterocha-dev) y Camilo Stuardo (@camilo191)
 test
-### Cristóbal Contreras (@cristobalrcbravo18-star)
+### Cristóbal Contreras (@cristobalrcbravo18-star) y Moisés Bravo (@Kabrochico)
 test
-### Benjamín Herrera (@Benja-math)
+### Benjamín Herrera (@Benja-math) y Sergio García (@sergiorexg)
 test
-### Sergio García (@sergiorexg)
 test
-### Camilo Stuardo (@camilo191)
-test
-### Moisés Bravo (@Kabrochico)
 test

@@ -1,0 +1,10 @@
+{% extends "calendario/base.html" %}
+{% block contenido %}
+<h1>{% if object %}Editar tema{% else %}Nuevo tema{% endif %}</h1>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Guardar</button>
+</form>
+<a href="{% url 'calendario:lista' %}">Cancelar</a>
+{% endblock %}

@@ -16,8 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
+# url para EvaluacionCreate
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('calendario.urls')),
+    #path para base
+    path('', include('calendario.urls')),
+    path('evaluacion/create/', include('calendario.urls'))
 ]

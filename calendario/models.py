@@ -22,11 +22,10 @@ class Evaluacion(models.Model):
     id_evaluacion = models.AutoField(primary_key=True)
     id_curso = models.ForeignKey(Curso, on_delete=models.CASCADE)
     id_estudiante = models.ForeignKey(Estudiante, on_delete=models.CASCADE)
-    id_tipo_evaluacion = models.TextField()
-    nombre_evaluacion = models.TextField()
+    tipo_evaluacion = models.TextField()
     num_evaluacion = models.IntegerField()
     fecha = models.DateField()
     descripcion = models.TextField()
 
     def __str__(self):
-        return self.nombre_evaluacion
+        return f"fecha: {self.fecha} - Tipo: {self.tipo_evaluacion} - Número: {self.num_evaluacion} - Curso: {self.id_curso.nombre_curso} - Estudiante: {self.id_estudiante.nombre}"

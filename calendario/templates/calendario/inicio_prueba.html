@@ -10,7 +10,7 @@
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit">Cerrar sesión</button>
-            <button type="submit" formaction="{% url 'calendario:evaluacion_create' %}">Crear Evaluación</button>
+            <button type="submit" formaction="{% url 'calendario:evaluacion_create' %}">Fijar Evaluación</button>
         </form>
     {% else %}
         <p>No has iniciado sesión.</p>

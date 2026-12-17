@@ -35,6 +35,8 @@ e interfaces acordadas entre módulos.
 | --- | --- | --- | --- | --- |
 | Acceso de Estudiantes | Cristóbal Contreras - Moisés Bravo | Permitir el inicio y cierre de sesión mediante cuentas individuales | Sin dependencias | ??? |
 | ??? | Benjamín Herrera - Sergio García | Sin dependencias | Mostrar las evaluaciones publicadas por todos los estudiantes, con su fecha, curso, tipo y número. | ??? | ??? |
+| Publicación | Nelson Escalante - Camilo Stuardo | Permitir que un estudiante autenticado registre una evaluación. Son obligatorios el curso, la fecha, el tipo y un número entero positivo. Cada evaluación se asocia a un solo curso. | Acceso de Estudiantes | ??? |
+
 
 
 ## 4. Instalación y ejecución

@@ -17,7 +17,7 @@ nombre del proyecto, integrantes, usuarios de GitHub, descripción de la soluci�
   Calendario academico es una página web, con cuentas individuales, que muestra de forma de agenda aquellas cuentas registradas en la página, las evaluciones dentro del año en la carrera de IMA, donde los estudiantes de ésta podrán subir las fechas de evaluaciones con o sin descripcion de la misma, las cuales todos podrán revisar y solo el autor podrá editar o borrar.
 
 ### Supuestos adoptados
-test
+  * Los tipos de evaluaciones son solo "Prueba", "Taller", "Tarea", "Presentación", "Control", "Práctica".
 
 ## 2. Diseño de datos
 modelo entidad–relación con cardinalidades y modelo relacional con claves y restricciones.

@@ -1,5 +1,8 @@
 from django.urls import path
+from . import views
 
-urlpatterns= [
+app_name = "calendario"
 
+urlpatterns = [
+    path("", views.lista_evaluaciones, name="lista"),
 ]

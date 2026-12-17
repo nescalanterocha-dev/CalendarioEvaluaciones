@@ -2,12 +2,12 @@ from django.db import models
 
 class Estudiante(models.Model):
     id_estudiante = models.AutoField(primary_key=True)
-    nombre = models.CharField()
+    nombre = models.CharField(max_length=100)
     correo = models.EmailField()
     contrasena = models.TextField()
 
     def __str__(self):
-        return f"{self.nombre} {self.apellido}"
+        return f"{self.nombre}"
 
 class Curso(models.Model):
     id_curso = models.AutoField(primary_key=True)
@@ -25,7 +25,8 @@ class Evaluacion(models.Model):
     tipo_evaluacion = models.TextField()
     num_evaluacion = models.IntegerField()
     fecha = models.DateField()
-    descripcion = models.TextField()
+    descripcion = models.TextField(blank=True, null=True)
+
 
     def __str__(self):
         return f"fecha: {self.fecha} - Tipo: {self.tipo_evaluacion} - Número: {self.num_evaluacion} - Curso: {self.id_curso.nombre_curso} - Estudiante: {self.id_estudiante.nombre}"

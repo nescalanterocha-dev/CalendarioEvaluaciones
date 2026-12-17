@@ -2,12 +2,12 @@ from django.db import models
 
 class Estudiante(models.Model):
     id_estudiante = models.AutoField(primary_key=True)
-    nombre = models.CharField()
+    nombre = models.CharField(max_length=100)
     correo = models.EmailField()
     contrasena = models.TextField()
 
     def __str__(self):
-        return f"{self.nombre} {self.apellido}"
+        return f"{self.nombre}"
 
 class Curso(models.Model):
     id_curso = models.AutoField(primary_key=True)

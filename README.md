@@ -32,9 +32,9 @@ tabla de módulos, responsables, funcionalidades, dependencias y criterios de t�
 e interfaces acordadas entre módulos.
 
 | Módulo | Responsables | Funcionalidad y requisitos | Dependencias | Criterio de término |
+| --- | --- | --- | --- | --- |
 | Acceso de Estudiantes | Cristóbal Contreras - Moisés Bravo | Permitir el inicio y cierre de sesión mediante cuentas individuales | Sin dependencias | ??? |
-| ??? | Benjamín Herrera - Sergio García | Sin dependencias | Mostrar las evaluaciones publicadas por todos los estudiantes, con su
-fecha, curso, tipo y número. | ??? | ??? |
+| ??? | Benjamín Herrera - Sergio García | Sin dependencias | Mostrar las evaluaciones publicadas por todos los estudiantes, con su fecha, curso, tipo y número. | ??? | ??? |
 
 
 ## 4. Instalación y ejecución

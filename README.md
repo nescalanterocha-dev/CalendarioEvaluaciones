@@ -20,6 +20,10 @@ nombre del proyecto, integrantes, usuarios de GitHub, descripción de la soluci�
 * Los tipos de evaluaciones son solo "Prueba", "Taller", "Tarea", "Laboratorio", "Proyecto".
   
 * Pueden haber múltiples evaluaciones iguales tanto el mismo día como en distintos.
+
+* Las cuentas y asignaturas son creadas de antemano desde el panel de administrador.
+
+
 ## 2. Diseño de datos
 modelo entidad–relación con cardinalidades y modelo relacional con claves y restricciones.
 
@@ -70,16 +74,18 @@ e interfaces acordadas entre módulos.
 ### Pasos de Instalación
 ```bash
 # 4.1. Descargar una copia del repositorio (clonar)
-git clone https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git
+git clone [https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones.git)
 cd CalendarioEvaluaciones
 
-# 4.2. Crear y activar el entorno virtual
-python -m venv venv
-# Linux/macOS: source venv/bin/activate
-# Windows: venv\Scripts\activate
+# 4.2. Crear y activar el entorno virtual (Python 3.12)
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+# Windows (CMD): .\.venv\Scripts\activate.bat
+# Linux/macOS: python3.12 -m venv .venv && source .venv/bin/activate
 
-# 4.3. Instalar django
-pip install django
+# 4.3. Con el entorno activo, instalar y verificar Django
+python -m pip install "Django>=5.2,<5.3"
+python -m django --version
 
 # 4.4. Migraciones
 python manage.py migrate
@@ -90,7 +96,6 @@ python manage.py createsuperuser
 # 4.6. Iniciar servidor
 python manage.py runserver
 ```
-
 ### Datos de prueba
 
 #### Cursos
@@ -103,7 +108,7 @@ python manage.py runserver
 #### Evaluaciones base (incluyen mismo día, distintos meses y distintos autores)
 | Curso | Tipo | Número | Fecha | Autor | Descripción | Uso en pruebas |
 | --- | --- | --- | --- | --- | --- | --- |
-| EDO | Prueba | 1 | 2026-04-15 | `est_a` | EDO primer orden | PA2 / PA4 (mismo día) |
+| EDO | Prueba | 1 | 2026-04-15 | `est_a` | EDO primer orden | PA1 / PA2 / PA4 (registro de datos, mismo día) |
 | Álgebra III | Taller | 1 | 2026-04-15 | `est_b` | Espacios vectoriales | PA2 (mismo día, otro curso) |
 | Física III | Laboratorio | 1 | 2026-04-22 | `est_a` | Óptica física | PA2 (filtro curso) |
 | EDO | Tarea | 1 | 2026-05-04 | `est_a` | Guía 2 | PA2 (filtro mes mayo) |
@@ -118,27 +123,38 @@ python manage.py runserver
 
 | ID | Escenario | Resultado esperado | Resultado obtenido | Estado | Evidencia / Enlace |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PA1** | Un estudiante inicia sesión y publica una evaluación con datos válidos. | Aparece en el calendario con curso, fecha, tipo y número correctos. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
-| **PA2** | Otro estudiante consulta la publicación y usa los filtros de mes y curso. | Muestra los registros correspondientes, incluyendo varias evaluaciones en una misma fecha. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
-| **PA3** | El autor corrige su publicación y la elimina tras confirmar la operación. | Los cambios se reflejan en el calendario y en la base de datos. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
-| **PA4** | El segundo estudiante intenta corregir o eliminar la publicación del primero (incluida URL directa). | La operación es bloqueada en el servidor y no se modifica ni elimina el registro. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
-| **PA5** | Usuario sin sesión intenta crear, corregir o eliminar; intento de manipular el campo 'autor'. | Se bloquea el acceso anónimo y la autoría real no se modifica mediante formulario ni petición manipulada. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
-| **PA6** | Formulario con campos obligatorios vacíos, fecha inválida o número no positivo. | Se rechaza con un mensaje comprensible y no guarda la evaluación. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA1** | Un estudiante inicia sesión y publica una evaluación con datos válidos. | Aparece en el calendario con curso, fecha, tipo y número correctos. | *[Completar]* | Aprobado | [enlace](https://youtu.be/G7GbY7DQCsY) |
+| **PA2** | Otro estudiante consulta la publicación y usa los filtros de mes y curso. | Muestra los registros correspondientes, incluyendo varias evaluaciones en una misma fecha. | *[Completar]* | Aprobado| [enlace](https://youtu.be/YTP4Ptbl5IY) |
+| **PA3** | El autor corrige su publicación y la elimina tras confirmar la operación. | Los cambios se reflejan en el calendario y en la base de datos. | *[Completar]* | Aprobado | [enlace](https://youtu.be/wTgY4RCUmgo) |
+| **PA4** | El segundo estudiante intenta corregir o eliminar la publicación del primero (incluida URL directa). | La operación es bloqueada en el servidor y no se modifica ni elimina el registro. | *[Completar]* | Aprobado| [enlace](https://youtu.be/amDzbsTpHUQ) |
+| **PA5** | Usuario sin sesión intenta crear, corregir o eliminar; intento de manipular el campo 'autor'. | Se bloquea el acceso anónimo y la autoría real no se modifica mediante formulario ni petición manipulada. | *[Completar]* | Aprobado | [enlace](https://youtu.be/ipRy0_9bgk8) |
+| **PA6** | Formulario con campos obligatorios vacíos, fecha inválida o número no positivo. | Se rechaza con un mensaje comprensible y no guarda la evaluación. | *[Completar]* | Aprobado | [enlace](https://youtu.be/F2JAqvpbLkc)  |
 
 ### 5.2 Funcionalidades completadas
 * [x] *[Ej.: Autenticación e inicio/cierre de sesión (RF1)]*
-* [ ] *[Completar con los módulos finalizados e integrados en 'main']*
+* [x] *[Completar con los módulos finalizados e integrados en 'main']*
 
 ### 5.3 Aspectos pendientes
-* *[Ninguno / Detallar si quedó algún pendiente]*
+* *Nombre del autor en la publicación*
 
 ---
 
 ## 6. Aportes de las parejas
 
 ### Nelson Escalante (@nescalanterocha-dev) y Camilo Stuardo (@camilo191)
-* **Módulo desarrollado:** *[3 / RF3]*
-* **Rama:** ["Publicación"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/compare/Publicacion) — [`PR / commit`](enlace)
-* **Resultado obtenido:** : En la rama se permite el registro de una evaluación con curso, fecha, tipo, número y una descripción. Se creó el apartado para crear evaluaciones en "evaluacion/create/" 
-* **Decisiones técnicas:** : 
+* **Módulo desarrollado:** *[3 / RF3]* y *[4 / RF4]*
+* **Rama:** ["Publicación"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/tree/Publicacion) y ["MejoraMergeRF123"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/tree/MejorasMergeRF123)
+* **Resultado obtenido:** : En la rama se permite el registro de una evaluación con curso, fecha, tipo, número y una descripción. Se creó el apartado para crear evaluaciones en "evaluacion/create/" . Se logró que se asigne de forma automática el usuario a la evaluación. Esto observándose desde el panel de administrador.
+* **Decisiones técnicas:** : Se conectó a los usuarios con los estudiantes como una relación 1-1 y se eliminó la opción de ingresar la ID del autor al crear.
+
+### Cristóbal Contreras (@cristobalrcbravo18-star) y Moisés Bravo (@Kabrochico)
+* **Módulo desarrollado:** *[1 / RF1]* y *[5 / RF5]*
+* **Rama:** ["RF5"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/tree/RF5)
+* **Resultado obtenido:** : Los usuarios pueden ingresar en el LOGIN y salir por el LOGOUT, ademas que un usuario no puede entrar dos veces al mismo tiempo y cada usuario puede editar y borrar las evaluaciones que sube.
+
+### Benjamín Herrera (@Benja-math) y Sergio García (@sergiorexg)
+* **Módulo desarrollado:** *[2 / RF2]*
+* **Rama:** ["RF2"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/tree/RF2) y ["prueba-merge-rama4-RF2"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/tree/prueba-merge-rama4-RF2)
+* **Resultado obtenido:** : Se logra visualizar el calendario con las evaluaciones que se encuentran en la base de datos. Además, se cuenta con un filtrado por curso, además de recorrer meses pasados y futuros.
+
 

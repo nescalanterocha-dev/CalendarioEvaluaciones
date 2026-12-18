@@ -1,12 +1,27 @@
 import calendar
 from datetime import date
 
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, UpdateView, DeleteView
+from django.views.generic import CreateView, DeleteView, UpdateView
 
-from .models import Curso, Evaluacion, Estudiante
+from .models import Curso, Estudiante, Evaluacion
+
+
+class SoloAutorMixin(UserPassesTestMixin):
+    raise_exception = True  # Devuelve 403 Forbidden en vez de redirigir a login
+
+    def test_func(self):
+        evaluacion = self.get_object()
+        user = self.request.user
+
+        if user.is_superuser:
+            return True
+
+        estudiante = getattr(user, "estudiante", None)
+        return estudiante is not None and evaluacion.autor == estudiante
 
 
 def inicio_prueba(request):
@@ -25,12 +40,16 @@ class EvaluacionCreateView(LoginRequiredMixin, CreateView):
     ]
     template_name = "calendario/crearEvaluacion.html"
     success_url = reverse_lazy("calendario:calendario")
+
     def form_valid(self, form):
-        form.instance.autor = self.request.user.estudiante
+        estudiante = getattr(self.request.user, "estudiante", None)
+        if estudiante is None:
+            raise PermissionDenied("Tu usuario no tiene un perfil de estudiante asociado.")
+        form.instance.autor = estudiante
         return super().form_valid(form)
 
 
-class editar_evaluacion(LoginRequiredMixin, UpdateView):
+class editar_evaluacion(LoginRequiredMixin, SoloAutorMixin, UpdateView):
     model = Evaluacion
     fields = [
         "id_curso",
@@ -44,21 +63,18 @@ class editar_evaluacion(LoginRequiredMixin, UpdateView):
     success_url = reverse_lazy("calendario:calendario")
 
 
-class borrar_evaluacion(LoginRequiredMixin, DeleteView):
+class borrar_evaluacion(LoginRequiredMixin, SoloAutorMixin, DeleteView):
     model = Evaluacion
     template_name = "calendario/confirmar_eliminar.html"
     success_url = reverse_lazy("calendario:calendario")
 
-
 def lista_evaluaciones(request):
     hoy = date.today()
 
-    # 1. Leer mes, año y curso desde la URL (?anio=2026&mes=12&curso=1)
     anio = int(request.GET.get("anio", hoy.year))
     mes = int(request.GET.get("mes", hoy.month))
     curso_id = request.GET.get("curso", "")
 
-    # 2. Calcular mes anterior y siguiente
     if mes == 1:
         mes_anterior, anio_anterior = 12, anio - 1
     else:
@@ -69,17 +85,14 @@ def lista_evaluaciones(request):
     else:
         mes_siguiente, anio_siguiente = mes + 1, anio
 
-    # 3. Traer solo las evaluaciones de ese mes y año
     evaluaciones = Evaluacion.objects.filter(
         fecha__year=anio,
         fecha__month=mes,
     )
 
-    # Si el usuario eligió un curso, filtramos también por ese curso
     if curso_id:
         evaluaciones = evaluaciones.filter(id_curso_id=curso_id)
 
-    # 4. Agrupar por día
     por_dia = {}
     for ev in evaluaciones:
         dia = ev.fecha.day
@@ -87,7 +100,6 @@ def lista_evaluaciones(request):
             por_dia[dia] = []
         por_dia[dia].append(ev)
 
-    # 5. Generar las semanas del mes
     cal = calendar.Calendar(firstweekday=0)
     semanas = []
     for semana in cal.monthdayscalendar(anio, mes):
@@ -99,7 +111,6 @@ def lista_evaluaciones(request):
             })
         semanas.append(fila)
 
-    # 6. Traer todos los cursos para el menú desplegable
     cursos = Curso.objects.all().order_by("codigo_curso")
 
     return render(request, "calendario/evaluaciones_lista.html", {

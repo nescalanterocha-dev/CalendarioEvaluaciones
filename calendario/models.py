@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.validators import MinValueValidator # para la restriccion de numero positivo
 
 class Estudiante(models.Model):
     id_estudiante = models.AutoField(primary_key=True) #autofield es clave autoincremental
@@ -34,10 +35,24 @@ class Evaluacion(models.Model):
         choices=TipoEvaluacion.choices,
         default=TipoEvaluacion.PRUEBA,
     )
-    nombre_evaluacion = models.CharField(max_length=100)
-    num_evaluacion = models.IntegerField()
-    fecha = models.DateField()
-    descripcion = models.CharField(max_length=200)
+    nombre_evaluacion = models.CharField(max_length=100,null=False)
+    num_evaluacion = models.IntegerField(
+        validators=[
+            MinValueValidator(
+                1,
+                message="El número debe ser estrictamente positivo (1 o mayor)."
+            )
+        ]
+    )
+    class Meta:
+        constraints=[
+            models.CheckConstraint(
+                condition=models.Q(num_evaluacion__gte=1),
+                name="num_evaluacion_estrictamente_positivo",
+            ),
+        ]
+    fecha = models.DateField(null=False)
+    descripcion = models.CharField(max_length=200,blank=True)
 
     def __str__(self):
         return self.nombre_evaluacion

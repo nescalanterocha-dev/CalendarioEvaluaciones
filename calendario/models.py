@@ -1,11 +1,18 @@
 from django.db import models
+from django.conf import settings
 from django.core.validators import MinValueValidator # para la restriccion de numero positivo
 
 class Estudiante(models.Model):
-    id_estudiante = models.AutoField(primary_key=True) #autofield es clave autoincremental
+    id_estudiante = models.AutoField(primary_key=True)
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="estudiante",
+        null=True,
+        blank=True,
+    )
     nombre = models.CharField(max_length=100)
     correo = models.EmailField()
-    contrasena = models.CharField(max_length=100)
 
     def __str__(self):
         return self.nombre

@@ -17,7 +17,6 @@ class EvaluacionCreateView(LoginRequiredMixin, CreateView):
     model = Evaluacion
     fields = [
         "id_curso",
-        "id_estudiante",
         "tipo_evaluacion",
         "nombre_evaluacion",
         "num_evaluacion",

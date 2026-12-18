@@ -29,7 +29,6 @@ class Evaluacion(models.Model):
 
     id_evaluacion = models.AutoField(primary_key=True)
     id_curso = models.ForeignKey(Curso, on_delete=models.CASCADE)
-    id_estudiante = models.ForeignKey(Estudiante, on_delete=models.CASCADE)
     tipo_evaluacion = models.CharField(
         max_length=20,
         choices=TipoEvaluacion.choices,

@@ -64,7 +64,7 @@
 
               {% for ev in celda.evaluaciones %}
                 <p>
-                  {{ ev.id_curso.nombre_curso }} - {{ ev.nombre_evaluacion }}
+                  {{ ev.id_curso.nombre_curso }} - Año {{ ev.id_curso.ano_curso }}
                   ({{ ev.get_tipo_evaluacion_display }} {{ ev.num_evaluacion }})
                 </p>
               {% endfor %}

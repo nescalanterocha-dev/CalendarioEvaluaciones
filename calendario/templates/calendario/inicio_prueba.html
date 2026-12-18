@@ -1,20 +1,15 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Inicio</title>
-</head>
-<body>
-    {% if user.is_authenticated %}
-        <p>Hola, <strong>{{ user.username }}</strong>. Sesión iniciada correctamente.</p>
+{% if user.is_authenticated %}
+    <p>Hola, <strong>{{ user.username }}</strong>. Sesión iniciada correctamente.</p>
+    <div style="display: flex; align-items: center; gap: 10px;">
         <form method="post" action="{% url 'logout' %}">
             {% csrf_token %}
             <button type="submit">Cerrar sesión</button>
-            <button type="submit" formaction="{% url 'calendario:evaluacion_create' %}">Fijar Evaluación</button>
         </form>
-    {% else %}
-        <p>No has iniciado sesión.</p>
-        <a href="{% url 'login' %}">Ir a Iniciar sesión</a>
-    {% endif %}
-</body>
-</html>
+        <a href="{% url 'calendario:evaluacion_create' %}">
+            <button type="button">Fijar Evaluación</button>
+        </a>
+    </div>
+{% else %}
+    <p>No has iniciado sesión.</p>
+    <a href="{% url 'login' %}">Ir a Iniciar sesión</a>
+{% endif %}

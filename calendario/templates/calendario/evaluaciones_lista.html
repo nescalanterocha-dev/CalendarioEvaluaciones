@@ -1,6 +1,24 @@
 {% extends "calendario/base.html" %}
 
 {% block contenido %}
+  {% if user.is_authenticated %}
+    <p>Hola, <strong>{{ user.username }}</strong>. Sesión iniciada correctamente.</p>
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Cerrar sesión</button>
+      </form>
+      <a href="{% url 'calendario:evaluacion_create' %}">
+        <button type="button">Fijar Evaluación</button>
+      </a>
+    </div>
+  {% else %}
+    <p>
+      No has iniciado sesión.
+      <a href="{% url 'login' %}">Ir a Iniciar sesión</a>
+    </p>
+  {% endif %}
+
   <h1>Calendario: {{ mes }} / {{ anio }}</h1>
 
   <form method="get">

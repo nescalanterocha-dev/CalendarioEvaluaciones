@@ -1,7 +1,31 @@
 import calendar
 from datetime import date
+
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
+from django.urls import reverse_lazy
+from django.views.generic import CreateView
+
 from .models import Curso, Evaluacion
+
+
+def inicio_prueba(request):
+    return render(request, "calendario/inicio_prueba.html")
+
+
+class EvaluacionCreateView(LoginRequiredMixin, CreateView):
+    model = Evaluacion
+    fields = [
+        "id_curso",
+        "id_estudiante",
+        "tipo_evaluacion",
+        "nombre_evaluacion",
+        "num_evaluacion",
+        "fecha",
+        "descripcion",
+    ]
+    template_name = "calendario/crearEvaluacion.html"
+    success_url = reverse_lazy("calendario:calendario")
 
 
 def lista_evaluaciones(request):

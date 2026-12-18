@@ -22,9 +22,7 @@ class editar_evaluacion(LoginRequiredMixin, UpdateView):
     template_name = "calendario/evaluacion_editar.html"
     success_url = reverse_lazy("calendario:calendario")
     def get_queryset(self):
-        return super().get_queryset().filter(
-            id_estudiante__correo=self.request.user.email
-        )
+        return super().get_queryset().filter(id_curso_tipo_evaluacion_nombre_evaluacion_num_evaluacion_fecha_descripcion=self.request.user)
 
 
 class borrar_evaluacion(LoginRequiredMixin, DeleteView):
@@ -33,6 +31,4 @@ class borrar_evaluacion(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy("calendario:calendario")
 
     def get_queryset(self):
-        return super().get_queryset().filter(
-            id_estudiante__correo=self.request.user.email
-        )
+        return super().get_queryset().filter(id_curso_tipo_evaluacion_nombre_evaluacion_num_evaluacion_fecha_descripcion=self.request.user)

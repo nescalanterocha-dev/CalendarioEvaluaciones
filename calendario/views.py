@@ -4,9 +4,9 @@ from datetime import date
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView
+from django.views.generic import CreateView, UpdateView, DeleteView
 
-from .models import Curso, Evaluacion
+from .models import Curso, Evaluacion, Estudiante
 
 
 def inicio_prueba(request):
@@ -24,6 +24,26 @@ class EvaluacionCreateView(LoginRequiredMixin, CreateView):
         "descripcion",
     ]
     template_name = "calendario/crearEvaluacion.html"
+    success_url = reverse_lazy("calendario:calendario")
+
+
+class editar_evaluacion(LoginRequiredMixin, UpdateView):
+    model = Evaluacion
+    fields = [
+        "id_curso",
+        "tipo_evaluacion",
+        "nombre_evaluacion",
+        "num_evaluacion",
+        "fecha",
+        "descripcion",
+    ]
+    template_name = "calendario/evaluacion_editar.html"
+    success_url = reverse_lazy("calendario:calendario")
+
+
+class borrar_evaluacion(LoginRequiredMixin, DeleteView):
+    model = Evaluacion
+    template_name = "calendario/confirmar_eliminar.html"
     success_url = reverse_lazy("calendario:calendario")
 
 

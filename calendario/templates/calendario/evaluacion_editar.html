@@ -1,0 +1,19 @@
+{% extends "calendario/base.html" %}
+
+{% block contenido %}
+  <h1>Editar Evaluación</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <div style="display: flex; gap: 10px; align-items: center; margin-top: 16px;">
+      <button type="submit" style="background-color: #198754; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+        Guardar cambios
+      </button>
+      <a href="{% url 'calendario:calendario' %}" style="background-color: #6c757d; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px;">
+        Cancelar
+      </a>
+    </div>
+  </form>
+{% endblock %}

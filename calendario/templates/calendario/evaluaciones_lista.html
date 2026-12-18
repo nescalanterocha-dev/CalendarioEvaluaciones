@@ -63,10 +63,24 @@
               <p><strong>{{ celda.dia }}</strong></p>
 
               {% for ev in celda.evaluaciones %}
-                <p>
-                  {{ ev.id_curso.nombre_curso }} - Año {{ ev.id_curso.ano_curso }}
-                  ({{ ev.get_tipo_evaluacion_display }} {{ ev.num_evaluacion }})
-                </p>
+                <div style="margin-bottom: 8px; padding: 4px; border-bottom: 1px solid #ddd;">
+                  <p style="margin: 0 0 4px 0;">
+                    {{ ev.id_curso.nombre_curso }} - Año {{ ev.id_curso.ano_curso }}
+                    ({{ ev.get_tipo_evaluacion_display }} {{ ev.num_evaluacion }})
+                  </p>
+                  {% if user.is_authenticated %}
+                    <a href="{% url 'calendario:editar_evaluacion' ev.pk %}">
+                      <button type="button" style="background-color: #0d6efd; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                        Editar
+                      </button>
+                    </a>
+                    <a href="{% url 'calendario:borrar_evaluacion' ev.pk %}">
+                      <button type="button" style="background-color: #dc3545; color: white; border: none; padding: 2px 6px; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                        Eliminar
+                      </button>
+                    </a>
+                  {% endif %}
+                </div>
               {% endfor %}
             {% endif %}
           </td>

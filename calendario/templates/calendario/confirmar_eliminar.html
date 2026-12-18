@@ -1,0 +1,17 @@
+{% extends "calendario/base.html" %}
+
+{% block contenido %}
+  <h1>Eliminar Evaluación</h1>
+
+  <p>¿Seguro que deseas eliminar la evaluación: <strong>{{ object }}</strong>?</p>
+
+  <form method="post" style="display: flex; gap: 10px; align-items: center; margin-top: 16px;">
+    {% csrf_token %}
+    <button type="submit" style="background-color: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+      Sí, eliminar
+    </button>
+    <a href="{% url 'calendario:calendario' %}" style="background-color: #6c757d; color: white; text-decoration: none; padding: 8px 16px; border-radius: 5px;">
+      Cancelar
+    </a>
+  </form>
+{% endblock %}

@@ -32,7 +32,7 @@ class Evaluacion(models.Model):
         LABORATORIO = "laboratorio", "Laboratorio"
         TAREA = "tarea", "Tarea"
         PROYECTO = "proyecto", "Proyecto"
-        EXAMEN = "examen", "Examen"
+        TALLER= "taller", "Taller"
 
     id_evaluacion = models.AutoField(primary_key=True)
     id_curso = models.ForeignKey(Curso, on_delete=models.CASCADE)

@@ -17,8 +17,9 @@ nombre del proyecto, integrantes, usuarios de GitHub, descripción de la soluci�
   Calendario academico es una página web, con cuentas individuales, que muestra de forma de agenda aquellas cuentas registradas en la página, las evaluciones dentro del año en la carrera de IMA, donde los estudiantes de ésta podrán subir las fechas de evaluaciones con o sin descripcion de la misma, las cuales todos podrán revisar y solo el autor podrá editar o borrar.
 
 ### Supuestos adoptados
-  * Los tipos de evaluaciones son solo "Prueba", "Taller", "Tarea", "Presentación", "Control", "Práctica".
-
+* Los tipos de evaluaciones son solo "Prueba", "Taller", "Tarea", "Laboratorio", "Proyecto".
+  
+* Pueden haber múltiples evaluaciones iguales tanto el mismo día como en distintos.
 ## 2. Diseño de datos
 modelo entidad–relación con cardinalidades y modelo relacional con claves y restricciones.
 
@@ -53,9 +54,12 @@ e interfaces acordadas entre módulos.
 
 | Módulo | Responsables | Funcionalidad y requisitos | Dependencias | Criterio de término |
 | --- | --- | --- | --- | --- |
-| Acceso de Estudiantes | Cristóbal Contreras - Moisés Bravo | Permitir el inicio y cierre de sesión mediante cuentas individuales | Sin dependencias | ??? |
-| ??? | Benjamín Herrera - Sergio García | Mostrar las evaluaciones publicadas por todos los estudiantes, con su fecha, curso, tipo y número. | Sin dependencias  | ??? |
-| Publicación | Nelson Escalante - Camilo Stuardo | Permitir que un estudiante autenticado registre una evaluación. Son obligatorios el curso, la fecha, el tipo y un número entero positivo. Cada evaluación se asocia a un solo curso. | Acceso de Estudiantes | ??? |
+| 1. Acceso de Estudiantes | Cristóbal Contreras - Moisés Bravo | Permitir el inicio y cierre de sesión mediante cuentas individuales | Sin dependencias | Se comprueba la creación de cuentas, el inicio y cierre de sesión |
+| 2. Vista | Benjamín Herrera - Sergio García | Mostrar las evaluaciones publicadas por todos los estudiantes, con su fecha, curso, tipo y número. | Sin dependencias  | Se publican evaluaciones y estas se observan en el calendario en su fecha correspondiente, curso, tipo y número |
+| 3. Publicación | Nelson Escalante - Camilo Stuardo | Permitir que un estudiante autenticado registre una evaluación. Son obligatorios el curso, la fecha, el tipo y un número entero positivo. Cada evaluación se asocia a un solo curso. | Acceso de Estudiantes | Verificación casos varios desde administrador |
+| 4. Autoría | Nelson Escalante - Camilo Stuardo | Asociar automáticamente cada publicación al estudiante que la crea. El autor no debe elegirse ni modificarse desde el formulario. | Depende de acceso de estudiantes y publicación. | Verificación casos de prueba | 
+| 5. Editar y eliminar | Cristóbal Contreras - Moisés Bravo | Permitir la edición y eliminación únicamente de parte del autor. La eliminación debe pedir confirmación. | Depende de acceso de estudiantes, publicación, vista y autoría. | Verificación de casos varios |
+
 
 ## 4. Instalación y ejecución
 
@@ -86,19 +90,55 @@ python manage.py createsuperuser
 # 4.6. Iniciar servidor
 python manage.py runserver
 ```
-## 5. Verificaciones y estado final
-resultados de las pruebas de aceptación, evidencias o enlaces a ellas,
-funcionalidades completadas y aspectos pendientes, si los hubiera.
 
-## 6. Aportes por pareja
-una subsección por estudiante con sus módulos, enlaces a ramas y commits o
-pull requests, evidencia de integración en main, verificaciones y una decisión técnica justificada.
+### Datos de prueba
+
+#### Cursos
+| nombre curso | código curso | año |
+| --- | --- | --- |
+| EDO | IMA221 | 2 |
+| Álgebra III | IMA222 | 2 |
+| Física III | IMA223 | 2 |
+
+#### Evaluaciones base (incluyen mismo día, distintos meses y distintos autores)
+| Curso | Tipo | Número | Fecha | Autor | Descripción | Uso en pruebas |
+| --- | --- | --- | --- | --- | --- | --- |
+| EDO | Prueba | 1 | 2026-04-15 | `est_a` | EDO primer orden | PA2 / PA4 (mismo día) |
+| Álgebra III | Taller | 1 | 2026-04-15 | `est_b` | Espacios vectoriales | PA2 (mismo día, otro curso) |
+| Física III | Laboratorio | 1 | 2026-04-22 | `est_a` | Óptica física | PA2 (filtro curso) |
+| EDO | Tarea | 1 | 2026-05-04 | `est_a` | Guía 2 | PA2 (filtro mes mayo) |
+| Álgebra III | Proyecto | 1 | 2026-05-18 | `est_b` | Entrega avance | PA2 / PA3 (editar/borrar `est_b`) |
+## 5. Verificaciones y estado final
+
+### 5.1 Resultados de las pruebas de aceptación (PA1–PA6)
+
+
+**PA1**: Encargados de verificación: Nelson Escalante y Camilo Stuardo
+
+
+| ID | Escenario | Resultado esperado | Resultado obtenido | Estado | Evidencia / Enlace |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PA1** | Un estudiante inicia sesión y publica una evaluación con datos válidos. | Aparece en el calendario con curso, fecha, tipo y número correctos. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA2** | Otro estudiante consulta la publicación y usa los filtros de mes y curso. | Muestra los registros correspondientes, incluyendo varias evaluaciones en una misma fecha. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA3** | El autor corrige su publicación y la elimina tras confirmar la operación. | Los cambios se reflejan en el calendario y en la base de datos. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA4** | El segundo estudiante intenta corregir o eliminar la publicación del primero (incluida URL directa). | La operación es bloqueada en el servidor y no se modifica ni elimina el registro. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA5** | Usuario sin sesión intenta crear, corregir o eliminar; intento de manipular el campo 'autor'. | Se bloquea el acceso anónimo y la autoría real no se modifica mediante formulario ni petición manipulada. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+| **PA6** | Formulario con campos obligatorios vacíos, fecha inválida o número no positivo. | Se rechaza con un mensaje comprensible y no guarda la evaluación. | *[Completar]* | '⏳ Pendiente' | *[Enlace a captura/log/test]* |
+
+### 5.2 Funcionalidades completadas
+* [x] *[Ej.: Autenticación e inicio/cierre de sesión (RF1)]*
+* [ ] *[Completar con los módulos finalizados e integrados en 'main']*
+
+### 5.3 Aspectos pendientes
+* *[Ninguno / Detallar si quedó algún pendiente]*
+
+---
+
+## 6. Aportes de las parejas
 
 ### Nelson Escalante (@nescalanterocha-dev) y Camilo Stuardo (@camilo191)
-test
-### Cristóbal Contreras (@cristobalrcbravo18-star) y Moisés Bravo (@Kabrochico)
-test
-### Benjamín Herrera (@Benja-math) y Sergio García (@sergiorexg)
-test
-test
-test
+* **Módulo desarrollado:** *[3 / RF3]*
+* **Rama:** ["Publicación"](https://github.com/nescalanterocha-dev/CalendarioEvaluaciones/compare/Publicacion) — [`PR / commit`](enlace)
+* **Resultado obtenido:** : En la rama se permite el registro de una evaluación con curso, fecha, tipo, número y una descripción. Se creó el apartado para crear evaluaciones en "evaluacion/create/" 
+* **Decisiones técnicas:** : 
+

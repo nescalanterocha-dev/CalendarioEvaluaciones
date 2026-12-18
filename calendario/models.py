@@ -50,6 +50,13 @@ class Evaluacion(models.Model):
             )
         ]
     )
+    autor = models.ForeignKey(
+        Estudiante,
+        on_delete=models.PROTECT,
+        related_name="evaluaciones",
+        null=True,
+        blank=True
+    )
     class Meta:
         constraints=[
             models.CheckConstraint(

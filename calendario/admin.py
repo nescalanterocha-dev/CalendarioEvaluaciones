@@ -16,5 +16,5 @@ class CursoAdmin(admin.ModelAdmin):
 
 @admin.register(Evaluacion)
 class EvaluacionAdmin(admin.ModelAdmin):
-    list_display = ("nombre_evaluacion", "id_curso", "tipo_evaluacion", "fecha")
-    search_fields = ("nombre_evaluacion", "descripcion")
+    list_display = ("nombre_evaluacion", "id_curso", "tipo_evaluacion", "fecha","autor")
+    search_fields = ("autor","nombre_evaluacion", "descripcion")

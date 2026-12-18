@@ -25,6 +25,9 @@ class EvaluacionCreateView(LoginRequiredMixin, CreateView):
     ]
     template_name = "calendario/crearEvaluacion.html"
     success_url = reverse_lazy("calendario:calendario")
+    def form_valid(self, form):
+        form.instance.autor = self.request.user.estudiante
+        return super().form_valid(form)
 
 
 class editar_evaluacion(LoginRequiredMixin, UpdateView):
